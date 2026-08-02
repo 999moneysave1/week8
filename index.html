@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASY ENGLISH WITH SARFRAZ TEST-2</title>
+    <!-- External Libraries -->
+    <!-- PDF Generation via HTML Canvas (Supports Hindi Perfectly) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-yellow: #f59e0b;
+            --danger-light: #fef2f2;
+            --danger-text: #dc2626;
+            --radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 24px 12px;
+            line-height: 1.5;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Modern Navigation Tabs */
+        .test-nav {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px;
+            background-color: #f1f5f9;
+            padding: 6px;
+            border-radius: 9999px;
+            max-width: max-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .test-nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .test-nav a:hover {
+            color: var(--text-main);
+        }
+
+        .test-nav a.active {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Instruction Accordion */
+        .instruction-accordion {
+            margin-bottom: 24px;
+            border: 1px solid #fef3c7;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .instruction-accordion:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-btn {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fffbeb;
+            color: #92400e;
+            padding: 14px 18px;
+            border: none;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-btn:hover {
+            background: #fef3c7;
+        }
+
+        .accordion-content {
+            display: none;
+            background: #fffdf5;
+            padding: 18px 20px;
+            border-top: 1px solid #fef3c7;
+            animation: slideDown 0.25s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #78350f;
+            line-height: 1.6;
+        }
+
+        .accordion-content ul ul {
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* Student Info Bar & Timer */
+        section.info-bar {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            padding: 16px 20px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 42px;
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #ffffff;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        /* Timer Badge locked strictly to the Right in the same row */
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--danger-light);
+            color: var(--danger-text);
+            padding: 0 14px;
+            height: 42px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            border: 1px solid #fecaca;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .timer-badge span {
+            font-variant-numeric: tabular-nums;
+            font-size: 1.05rem;
+        }
+
+        /* Questions Block */
+        .question {
+            margin-bottom: 24px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .question:focus-within {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .question p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            background-color: #f8fafc;
+        }
+
+        textarea:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        /* Submit Button */
+        button#submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            margin-top: 10px;
+        }
+
+        button#submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+        }
+
+        button#submit:active {
+            transform: translateY(0);
+        }
+
+        /* Custom SweetAlert Popup Width Override */
+        div:where(.swal2-container).swal2-center>.swal2-popup {
+            width: min(380px, 90vw);
+            border-radius: var(--radius);
+        }
+
+        /* Responsive Breakpoints (< 640px & Extra Small) */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 8px;
+            }
+
+            .container {
+                padding: 18px 12px;
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            section.info-bar {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .input-group label {
+                font-size: 0.75rem;
+            }
+
+            input[type="text"] {
+                height: 38px;
+                font-size: 0.875rem;
+                padding: 6px 10px;
+            }
+
+            .timer-badge {
+                height: 38px;
+                padding: 0 10px;
+                font-size: 0.78rem;
+            }
+
+            .timer-badge span {
+                font-size: 0.88rem;
+            }
+
+            .question {
+                padding: 12px;
+            }
+
+            .question p {
+                font-size: 0.9rem;
+            }
+
+            textarea {
+                font-size: 0.875rem;
+                min-height: 90px;
+            }
+
+            .accordion-btn {
+                font-size: 0.85rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>MNC JOB WEEK 8</h1>
+
+        <!-- Navigation -->
+        <div class="test-nav">
+            <a href="objectiveTest.html" class="active">Objective</a>
+            <a href="translationTest.html">Translation</a>
+        </div>
+
+        <p class="subtitle">Please answer all the questions below carefully.</p>
+
+        <!-- Instructions Accordion -->
+        <div class="instruction-accordion">
+            <button class="accordion-btn" onclick="toggleInstructions()">
+                <span>📌 Exam Instructions</span>
+                <span id="accordionArrow">▼</span>
+            </button>
+
+            <div class="accordion-content" id="instructionContent">
+                <ul>
+                    <li>Students must write answers only using the keyboard.</li>
+                    <li>Copy, paste, cut, right-click, and text selection are strictly prohibited.</li>
+                    <li>1st violation: Warning | 2nd: Final Warning | 3rd: Clear current answer only.</li>
+                    <ul>
+                        <li>Switches browser tabs</li>
+                        <li>Opens Google or ChatGPT</li>
+                        <li>Minimizes the browser</li>
+                        <li>Changes application/window</li>
+                        <li>Exits fullscreen mode</li>
+                        <li>Uses ALT + TAB</li>
+                    </ul>
+                    <li>If cheating activity is detected:</li>
+                    <ul>
+                        <li>All answers will be cleared</li>
+                        <li>The timer will reset</li>
+                        <li>The student must start the test again</li>
+                    </ul>
+                    <li>Please do not refresh or leave the page during the exam.</li>
+                    <li>Camera monitoring may be enabled during the test.</li>
+                    <li>Any suspicious activity can lead to automatic submission or restart of the test.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Student Info Bar & Timer -->
+        <section class="info-bar">
+            <div class="input-group">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter full name" required autocomplete="off">
+            </div>
+            <div class="timer-badge" id="timer">
+                ⏳ <span id="time">80:00</span>
+            </div>
+        </section>
+
+        <!-- Questions Container -->
+        <div id="questionsContainer"></div>
+
+        <!-- Action Button -->
+        <button id="submit">Submit Test</button>
+    </div>
+
+    <script>
+        const examples = [
+            {
+                question: `Tell me about your Happiest Moment (Getting your first job offer).
+
+1. मैं सुबह जल्दी उठा और अपने इंटरव्यू के लिए तैयार हुआ। (Main subah jaldi utha aur apne interview ke liye taiyar hua)
+2. मैं समय पर ऑफिस पहुंच गया। (Main samay par office pahunch gaya)
+3. मैंने मुस्कुराकर इंटरव्यूअर का अभिवादन किया। (Maine muskurakar interviewer ka abhivadan kiya)
+4. मैंने सभी इंटरव्यू के सवालों के आत्मविश्वास के साथ जवाब दिए। (Maine sabhi interview ke sawalon ke aatmavishwas ke saath jawab diye)
+5. मैंने सभी इंटरव्यू राउंड सफलतापूर्वक पूरे किए। (Maine sabhi interview round safaltapoorvak poore kiye)
+6. मैं घर वापस आया और परिणाम का इंतजार करने लगा। (Main ghar wapas aaya aur parinam ka intezar karne laga)
+7. मुझे HR टीम का फोन आया। (Mujhe HR team ka phone aaya)
+8. उन्होंने मुझे मेरी पहली नौकरी की पेशकश की। (Unhone mujhe meri pehli naukri ki peshkash ki)
+9. मैंने इस अवसर के लिए HR को धन्यवाद दिया। (Maine is avsar ke liye HR ko dhanyavaad diya)
+10. मैंने तुरंत यह खुशखबरी अपने परिवार के साथ साझा की। (Maine turant yeh khushkhabri apne parivar ke saath sajha ki)
+11. मेरे माता-पिता ने मुझे बधाई दी और उन्हें मुझ पर गर्व हुआ। (Mere mata-pita ne mujhe badhai di aur unhein mujh par garv hua)
+12. हमने इस खास दिन को मिलकर मनाया। (Hamne is khas din ko milkar manaya)
+13. हमने मेरा पसंदीदा खाना मंगवाया। (Hamne mera pasandida khana mangwaya)
+14. हमने बहुत सारी खुशी भरी तस्वीरें खींचीं। (Hamne bahut sari khushi bhari tasweeren kheenchin)
+15. मेरे दोस्तों ने भी मुझे बधाई दी। (Mere doston ne bhi mujhe badhai di)
+16. मैंने इस शानदार अवसर के लिए भगवान का धन्यवाद किया। (Maine is shandar avsar ke liye bhagwan ka dhanyavaad kiya)
+17. मैंने खुद से मेहनत करने का वादा किया। (Maine khud se mehanat karne ka wada kiya)
+18. मैं अपने भविष्य को लेकर और अधिक आत्मविश्वासी बन गया। (Main apne bhavishya ko lekar aur adhik aatmavishwasi ban gaya)
+19. वह दिन मेरी जिंदगी की एक खूबसूरत याद बन गया। (Wah din meri zindagi ki ek khubsurat yaad ban gaya)
+20. वह मेरी जिंदगी का सबसे खुशहाल पल था। (Wah meri zindagi ka sabse khushhal pal tha)`,
+
+                correctAnswer: "I woke up early and got ready for my interview. I reached the office on time. I greeted the interviewer with a smile. I answered all the interview questions confidently. I completed all the interview rounds successfully. I went back home and waited for the result. I received a phone call from the HR team. They offered me my first job. I thanked the HR for giving me this opportunity. I immediately shared the good news with my family. My parents congratulated me and felt proud. We celebrated the special day together. We ordered my favorite food. We clicked many happy pictures. My friends also congratulated me. I thanked God for this wonderful opportunity. I promised myself to work hard. I became more confident about my future. That day became a beautiful memory. It was the happiest moment of my life. Thank you for giving me this opportunity!",
+
+                keywords: [
+                    "woke up early",
+                    "got ready for my interview",
+                    "reached the office on time",
+                    "greeted the interviewer",
+                    "answered all the interview questions confidently",
+                    "completed all the interview rounds successfully",
+                    "waited for the result",
+                    "phone call from the HR team",
+                    "offered me my first job",
+                    "thanked the HR",
+                    "shared the good news with my family",
+                    "parents congratulated me",
+                    "celebrated the special day together",
+                    "ordered my favorite food",
+                    "clicked many happy pictures",
+                    "thanked God",
+                    "promised myself to work hard",
+                    "became more confident",
+                    "beautiful memory",
+                    "happiest moment of my life"
+                ],
+
+                userAnswer: ""
+            },
+            {
+                question: "Fill in the blanks using the appropriate connectors (Either...or, Neither...nor, Rather than, Instead of, Like, Unlike, Just as, Similarly, For example, Such as, Indeed, In fact, Above all, Especially):\n\n" +
+                    "1. We can ____ go to the cinema ____ the park.\n" +
+                    "2. He likes ____ apples ____ bananas.\n" +
+                    "3. I prefer to walk ____ take the bus.\n" +
+                    "4. We had fish ____ chicken for dinner.\n" +
+                    "5. He swims ____ a fish.\n" +
+                    "6. ____ his brother, he is very quiet.\n" +
+                    "7. ____ the sun rises, so does hope.\n" +
+                    "8. The recipe is easy to follow. ____, the dish takes little time to prepare.\n" +
+                    "9. Dogs make great pets. ____, they can be very loyal.\n" +
+                    "10. I enjoy outdoor activities ____ hiking, swimming, and cycling.\n" +
+                    "11. His performance was excellent. ____, it was the best of the night.\n" +
+                    "12. He didn't just visit the city; ____, he lived there for five years.\n" +
+                    "13. We must be honest. ____, be true to yourself.\n" +
+                    "14. I love animals, ____ dogs.",
+
+                correctAnswer: "1. either / or\n" +
+                    "2. neither / nor\n" +
+                    "3. rather than\n" +
+                    "4. instead of\n" +
+                    "5. like\n" +
+                    "6. Unlike\n" +
+                    "7. Just as\n" +
+                    "8. Similarly\n" +
+                    "9. For instance\n" +
+                    "10. such as\n" +
+                    "11. Indeed\n" +
+                    "12. in fact\n" +
+                    "13. Above all\n" +
+                    "14. especially",
+
+                keywords: [
+                    "either",
+                    "or",
+                    "neither",
+                    "nor",
+                    "rather than",
+                    "instead of",
+                    "like",
+                    "unlike",
+                    "just as",
+                    "similarly",
+                    "for instance",
+                    "such as",
+                    "indeed",
+                    "in fact",
+                    "above all",
+                    "especially"
+                ],
+
+                userAnswer: ""
+            },
+            {
+                question: "Translate the following Connector usage explanations from Hindi to English or state their structural patterns as requested:\n\n" +
+                    "1. What is the structural pattern for 'Either...or'?\n" +
+                    "2. When do we use 'Rather than'?\n" +
+                    "3. What is the structural pattern for 'In the same way'?\n" +
+                    "4. What is the meaning and function of 'That is (i.e.)'?\n" +
+                    "5. What is the purpose of using 'Above all' in a sentence?",
+
+                correctAnswer: "1. Either + option 1 + or + option 2.\n" +
+                    "2. When expressing a preference of one thing over another.\n" +
+                    "3. In the same way + clause.\n" +
+                    "4. Meaning: Namely / That is. Function: Clarification or making a statement clear.\n" +
+                    "5. Highlighting the most important point.",
+
+                keywords: [
+                    "either + option 1 + or + option 2",
+                    "preference",
+                    "in the same way + clause",
+                    "clarification",
+                    "highlighting the most important point"
+                ],
+
+                userAnswer: ""
+            }
+        ];
+
+        const questionsContainer = document.getElementById('questionsContainer');
+        examples.forEach((example, index) => {
+            const questionBlock = document.createElement('div');
+            questionBlock.classList.add('question');
+            questionBlock.innerHTML = `
+                <p>Q${index + 1}. ${example.question}</p>
+                <textarea placeholder="Type your answer here..." rows="4" class="no-copy-paste" data-index="${index}"></textarea>
+            `;
+            questionsContainer.appendChild(questionBlock);
+        });
+
+        function getSimilarityPercentage(a, b) {
+            let aWords = a.split(" ");
+            let bWords = b.split(" ");
+            let matches = 0;
+            aWords.forEach(word => {
+                if (bWords.includes(word)) matches++;
+            });
+            return Math.round((matches / bWords.length) * 100);
+        }
+
+        function evaluateAnswer(userAnswer, correctAnswer, keywords) {
+            userAnswer = userAnswer.trim();
+            correctAnswer = correctAnswer.trim();
+            const normalizedUser = userAnswer.toLowerCase().replace(/\s+/g, ' ');
+            const normalizedCorrect = correctAnswer.toLowerCase().replace(/\s+/g, ' ');
+
+            if (!userAnswer) return { score: 0 };
+            if (normalizedUser === normalizedCorrect) return { score: 100 };
+
+            const similarityPercentage = getSimilarityPercentage(normalizedUser, normalizedCorrect);
+
+            if (similarityPercentage >= 90) return { score: 90 };
+            if (similarityPercentage >= 80) return { score: 80 };
+            if (similarityPercentage >= 70) return { score: 70 };
+            if (similarityPercentage >= 60) return { score: 60 };
+            if (similarityPercentage >= 50) return { score: 50 };
+            if (similarityPercentage >= 40) return { score: 40 };
+            if (similarityPercentage >= 30) return { score: 30 };
+            if (similarityPercentage >= 20) return { score: 20 };
+            if (similarityPercentage >= 10) return { score: 10 };
+
+            const matchedKeywords = keywords.filter(word =>
+                normalizedUser.includes(word.toLowerCase())
+            );
+            const keywordMatchPercentage = matchedKeywords.length / keywords.length;
+            const keywordScore = Math.round(keywordMatchPercentage * 100);
+
+            return { score: keywordScore > 0 ? keywordScore : 0 };
+        }
+
+        function calculateAverageScore(scores) {
+            const total = scores.reduce((sum, val) => sum + val, 0);
+            return Math.round(total / scores.length);
+        }
+
+        // PDF Generator with page break & spacing optimization
+        function generatePDF(studentName, avgScore, pdfHTML) {
+            const tempDiv = document.createElement('div');
+            tempDiv.style.padding = "0px";
+            tempDiv.style.fontFamily = "'Noto Sans Devanagari', 'Inter', sans-serif";
+            tempDiv.style.backgroundColor = "#ffffff";
+            tempDiv.style.color = "#0f172a";
+            tempDiv.innerHTML = `
+                <div style="text-align: center; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; page-break-after: avoid;">
+                    <h2 style="margin: 0 0 4px 0; color: #4f46e5; font-size: 18px;">MNC JOB WEEK 8 - ANSWER SHEET</h2>
+                    <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 15px;">Name Of Candidate: ${studentName}</h3>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; padding: 0 10px;">
+                        <span style="color: ${avgScore >= 40 ? '#16a34a' : '#dc2626'};">
+                            Final Result: ${avgScore >= 40 ? 'PASS' : 'FAIL'}
+                        </span>
+                        <span style="color: #2563eb;">Average Score: ${avgScore}%</span>
+                    </div>
+                </div>
+                <div>
+                    ${pdfHTML}
+                </div>
+            `;
+
+            const opt = {
+                margin:       [10, 10, 10, 10], // [top, left, bottom, right]
+                filename:     `${studentName}_AnswerSheet.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(tempDiv).save().then(() => {
+                Swal.fire('Submitted!', 'Your answers and result have been saved.', 'success');
+            });
+        }
+
+        document.getElementById('submit').addEventListener('click', () => {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Name Required',
+                    text: 'Please enter your name before submitting!'
+                });
+                return;
+            }
+
+            Swal.fire({
+                title: 'Submit Test?',
+                text: "Are you sure you want to submit your answers?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#4f46e5',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, Submit',
+                cancelButtonText: 'Cancel'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    const textAreas = document.querySelectorAll('.no-copy-paste');
+                    let scores = [];
+                    let pdfHTML = '';
+
+                    textAreas.forEach((textarea, index) => {
+                        const userText = textarea.value.trim();
+                        const result = evaluateAnswer(userText, examples[index].correctAnswer, examples[index].keywords);
+                        scores.push(result.score);
+
+                        const formattedQ = examples[index].question.replace(/\n/g, '<br>');
+                        const formattedAns = examples[index].correctAnswer.replace(/\n/g, '<br>');
+                        const formattedUserAns = (userText || 'No answer provided').replace(/\n/g, '<br>');
+
+                        pdfHTML += `
+                            <div style="margin-bottom: 12px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #fafafa; page-break-inside: avoid; break-inside: avoid;">
+                                <p style="font-weight: bold; margin-bottom: 6px; font-size: 13px; color: #0f172a;">Q${index + 1}. ${formattedQ}</p>
+                                <p style="margin-bottom: 4px; font-weight: 600; color: #475569; font-size: 12px;">
+                                    Your Answer <span style="color: #2563eb;">(Score: ${result.score}%)</span>:
+                                </p>
+                                <div style="background: #fef2f2; color: #dc2626; padding: 6px 8px; border-radius: 6px; margin-bottom: 6px; font-size: 12px;">
+                                    ${formattedUserAns}
+                                </div>
+                                <p style="margin-bottom: 4px; font-weight: 600; color: #475569; font-size: 12px;">Correct Answer:</p>
+                                <div style="background: #f0fdf4; color: #16a34a; padding: 6px 8px; border-radius: 6px; font-size: 12px;">
+                                    ${formattedAns}
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    const avgScore = calculateAverageScore(scores);
+                    generatePDF(studentName, avgScore, pdfHTML);
+                }
+            });
+        });
+
+        // Timer Logic
+        let timeLeft = 4800;
+        const timerElement = document.getElementById('time');
+        function startTimer() {
+            const timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Time's up!");
+                    document.getElementById('submit').click();
+                } else {
+                    const mins = Math.floor(timeLeft / 60);
+                    const secs = timeLeft % 60;
+                    timerElement.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+        window.onload = startTimer;
+    </script>
+
+    <script>
+        // Violation Tracking
+        let violationCount = 0;
+
+        function handleViolation(reason) {
+            violationCount++;
+
+            if (violationCount === 1) {
+                Swal.fire('Warning', 'Violation: ' + reason + '. 1st Warning.', 'warning');
+            } else if (violationCount === 2) {
+                Swal.fire('Final Warning', 'Violation: ' + reason + '. Agli baar sirf current answer delete hoga.', 'error');
+            } else {
+                const activeElement = document.activeElement;
+
+                if (activeElement && activeElement.tagName === "TEXTAREA") {
+                    activeElement.value = "";
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Violation!',
+                        text: '3rd Violation: Current question answer cleared.',
+                        confirmButtonText: 'OK'
+                    });
+                } else {
+                    Swal.fire('Violation', 'Violation detected, but no active answer box found.', 'info');
+                }
+
+                violationCount = 0;
+            }
+        }
+
+        // Detection Listeners
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) handleViolation("Tab switching detected.");
+        });
+
+        window.addEventListener("blur", () => {
+            handleViolation("You moved away from the exam window.");
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+            if (!document.fullscreenElement) handleViolation("Fullscreen mode exited.");
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.altKey && e.key === "Tab") {
+                e.preventDefault();
+                handleViolation("ALT + TAB detected.");
+            }
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'a', 's'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+                handleViolation("Clipboard command (" + e.key.toUpperCase() + ") detected.");
+            }
+        });
+
+        document.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            handleViolation("Right-click blocked.");
+        });
+
+        // Instruction Accordion Toggle
+        function toggleInstructions() {
+            const content = document.getElementById("instructionContent");
+            const arrow = document.getElementById("accordionArrow");
+
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                arrow.textContent = "▼";
+            } else {
+                content.style.display = "block";
+                arrow.textContent = "▲";
+            }
+        }
+    </script>
+</body>
+
+</html>
